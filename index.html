@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Cloze Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1 class="app-title">Grade 8 Cloze Challenge</h1>
+      <button class="home-button" data-view="home">🏠 Home</button>
+    </header>
+
+    <main>
+      <!-- Home View -->
+      <section id="homeView" class="view active">
+        <div class="hero">
+          <h2>Boost Your English Skills</h2>
+          <p>
+            Practice carefully curated Grade 8 cloze passages. Choose your difficulty,
+            answer each blank, and learn from detailed explanations.
+          </p>
+        </div>
+        <div class="controls">
+          <label for="difficultySelect">Select Difficulty</label>
+          <div class="difficulty-group">
+            <select id="difficultySelect">
+              <option value="basic">Basic</option>
+              <option value="advanced">Advanced</option>
+            </select>
+            <button id="startButton" class="primary">Start Game</button>
+          </div>
+        </div>
+        <section class="instructions">
+          <h3>How to Play</h3>
+          <ol>
+            <li>Pick a difficulty and press <strong>Start Game</strong>.</li>
+            <li>Tap a blank to view four answer choices.</li>
+            <li>Use up to <strong>three hints</strong> if you get stuck.</li>
+            <li>Submit to see your score and full explanations.</li>
+          </ol>
+        </section>
+      </section>
+
+      <!-- Quiz View -->
+      <section id="quizView" class="view">
+        <div class="quiz-header">
+          <div class="progress">
+            <span id="progressLabel">Question 1 of 10</span>
+            <span id="hintsLabel">Hints left: 3</span>
+          </div>
+          <div class="quiz-controls">
+            <button id="prevBlank" class="secondary">◀ Previous</button>
+            <button id="nextBlank" class="secondary">Next ▶</button>
+          </div>
+        </div>
+
+        <article class="passage">
+          <h2 id="passageTitle"></h2>
+          <div id="passageContent" class="passage-content"></div>
+        </article>
+
+        <aside class="options-panel" aria-live="polite">
+          <h3>Choose an answer</h3>
+          <div id="optionsContainer" class="options-grid"></div>
+        </aside>
+
+        <div class="quiz-footer">
+          <button id="hintButton" class="secondary">💡 Use Hint</button>
+          <button id="submitButton" class="primary">Submit Answers</button>
+        </div>
+        <p id="hintMessage" class="hint-message" aria-live="assertive"></p>
+      </section>
+
+      <!-- Results View -->
+      <section id="resultsView" class="view">
+        <div class="results-summary">
+          <h2>Your Results</h2>
+          <p id="scoreLabel">Score: 0%</p>
+          <p id="accuracyLabel">Correct: 0 · Incorrect: 0</p>
+        </div>
+        <div id="analysisContainer" class="analysis-list"></div>
+        <button id="restartButton" class="primary">Back to Home</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
